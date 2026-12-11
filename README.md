@@ -1,0 +1,1 @@
+It's a basic action game with a paper man as the main character. Main character: paper man, protected value: Character health, how to decrease it: touching the enemy as the player, how to increase: you collect to potion, data classes: enemy type and weapon
