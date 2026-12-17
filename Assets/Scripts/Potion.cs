@@ -3,17 +3,23 @@ using UnityEngine;
 public class Potion : MonoBehaviour
 {
     private GameObject player;
+    private CapsuleCollider _col;
     [SerializeField] private int healAmount = 10;
+
+    private Health health;
+
     void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player");
+        _col = GetComponent<CapsuleCollider>();
     }
+
     void OnTriggerEnter(Collider other)
     { 
-        if(!other.CompareTag("Player"))
+        if(!other.GetComponent<Health>())
         {
             return;
         }
+       
         Health health = player.GetComponent<Health>();
       
        if(health != null)

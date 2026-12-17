@@ -4,8 +4,6 @@ public class EnemyType
 {
    private string _enemyName;
     private int _enemyAttackAmount;
-    private int _enemyHealth;
-
 
     public string Name
     {
@@ -17,14 +15,9 @@ public class EnemyType
         get {return _enemyAttackAmount;}
     }
 
-    public int EnemyHealth
-    {
-        get {return _enemyHealth;}
-    }
-    public EnemyType(string name, int damage, int health)
+    public EnemyType(string name, int damage)
     {
         _enemyName = name;
         _enemyAttackAmount = damage;
-        _enemyHealth = health;
     }
 }

@@ -2,11 +2,12 @@ using System;
 using UnityEngine;
 public class Health : MonoBehaviour
 {
-   [SerializeField] readonly int maxHealth = 100;
+   [SerializeField] private int maxHealth = 100;
    private int _currentHealth;
    private int _minValue = 0;
     
     public event Action OnDeath;
+    public event Action OnDamaged;
 
     public int CurrentHealth
     {
@@ -59,8 +60,4 @@ public class Health : MonoBehaviour
         Debug.Log("dumdumdum");
     }
 
-    internal static void Heal()
-    {
-        throw new NotImplementedException();
-    }
 }

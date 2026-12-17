@@ -9,14 +9,16 @@ public class WeaponAttack : MonoBehaviour
     [SerializeField] private int swordDamage = 25;
     [SerializeField] private float swordRange = 1.5f;
     [SerializeField] private float swordCooldown = 0.5f;
+    [SerializeField] private float swordRadius = 0.75f;
 
     private Weapon _sword;
     private float _nextAttackTime;
 
-    void Awake()
+   void Awake()
     {
         animator = GetComponentInChildren<Animator>();
     }
+
 
     private void Start()
     {
@@ -31,27 +33,29 @@ public class WeaponAttack : MonoBehaviour
         SwordAttack();
     }
 
+   
     private void SwordAttack()
     {
-        animator.SetTrigger("Attack");
+        if (animator != null) animator.SetTrigger("Attack");
 
         Vector3 center = transform.position + transform.forward * (swordRange * 0.5f);
         Collider[] hits = Physics.OverlapSphere(center, swordRange, enemyLayer);
+        Debug.Log($"Sword swing: found {hits.Length} colliders");
 
         foreach (Collider hit in hits)
         {
             Health health = hit.GetComponentInParent<Health>();
-            if (health != null)
+            if (health == null)
             {
-                health.TakenDamage(_sword.Attack);
+                Debug.Log($"{hit.name} has no Health component");
+                continue;
             }
+            health.TakenDamage(_sword.Attack);
         }
     }
-
-    // Shows the hit area in the Scene view when the player is selected
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position + transform.forward * (swordRange * 0.5f), swordRange);
+        Gizmos.DrawWireSphere(transform.position + transform.forward * swordRange, swordRadius);
     }
 }

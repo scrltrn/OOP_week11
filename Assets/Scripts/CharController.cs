@@ -40,7 +40,7 @@ public class CharController : MonoBehaviour
         }
     }
 
-    private Vector3 DirectionInput()
+      private Vector3 DirectionInput()
     {
         float x = 0f;
         float z = 0f;
