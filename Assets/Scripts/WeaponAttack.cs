@@ -7,7 +7,6 @@ public class WeaponAttack : MonoBehaviour
 
     [SerializeField] private string swordName = "Cardboard Sword";
     [SerializeField] private int swordDamage = 25;
-    [SerializeField] private float swordRange = 1.5f;
     [SerializeField] private float swordCooldown = 0.5f;
     [SerializeField] private float swordRadius = 0.75f;
 
@@ -38,8 +37,8 @@ public class WeaponAttack : MonoBehaviour
     {
         if (animator != null) animator.SetTrigger("Attack");
 
-        Vector3 center = transform.position + transform.forward * (swordRange * 0.5f);
-        Collider[] hits = Physics.OverlapSphere(center, swordRange, enemyLayer);
+        Vector3 center = transform.position + transform.forward * (swordRadius * 0.5f);
+        Collider[] hits = Physics.OverlapSphere(center, swordRadius, enemyLayer);
         Debug.Log($"Sword swing: found {hits.Length} colliders");
 
         foreach (Collider hit in hits)
@@ -56,6 +55,6 @@ public class WeaponAttack : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position + transform.forward * swordRange, swordRadius);
+        Gizmos.DrawWireSphere(transform.position + transform.forward * swordRadius, swordRadius);
     }
 }

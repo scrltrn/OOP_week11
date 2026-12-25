@@ -1,15 +1,15 @@
 using UnityEngine;
 
-public class Enemy : MonoBehaviour
+public abstract class Enemy : MonoBehaviour, IHealthEffects
 {
     [SerializeField] protected string enemyName = "Intimidating Eraser";
     [SerializeField] protected int damage = 10;
     [SerializeField] protected float damageCooldown = 1f;
-    [SerializeField] private float moveSpeed = 2f;  
+    [SerializeField] protected float moveSpeed = 2f;  
 
     protected EnemyType _data;
     private Rigidbody _rb;
-    private Health _health;
+    protected Health _health;
     private Transform _player;
     private float _nextDamageTime;
 
@@ -19,7 +19,6 @@ public class Enemy : MonoBehaviour
         _rb.freezeRotation = true;
 
         _health = GetComponent<Health>();
-        _health.OnDeath += Die;
     }
 
     private void OnDestroy()
@@ -64,12 +63,13 @@ public class Enemy : MonoBehaviour
         if (playerHealth != null)
         {
             _nextDamageTime = Time.time + damageCooldown;
-            AttackPlayer(playerHealth);
+            playerHealth.Receive(this);
         }
     }
 
-    protected virtual void AttackPlayer(Health playerHealth)
+    public virtual void ApplyTo(Health target)
     {
-        playerHealth.TakenDamage(_data.Attack);
+        target.TakenDamage(_data.Attack);
     }
+    public abstract void SpecialMove();
 }

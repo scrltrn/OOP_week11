@@ -13,11 +13,16 @@ public class EnemyType
     public int Attack
     {
         get {return _enemyAttackAmount;}
+        private set { _enemyAttackAmount = Mathf.Max(0, value); } 
     }
 
     public EnemyType(string name, int damage)
     {
         _enemyName = name;
         _enemyAttackAmount = damage;
+    }
+    public void IncreaseAttack (int amount)
+    {
+        Attack += amount;
     }
 }

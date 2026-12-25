@@ -1,32 +1,23 @@
 using UnityEngine;
 
-public class Potion : MonoBehaviour
+public class Potion : MonoBehaviour, IHealthEffects
 {
-    private GameObject player;
-    private CapsuleCollider _col;
-    [SerializeField] private int healAmount = 10;
+   [SerializeField] private int healAmount = 10;
 
-    private Health health;
-
-    void Start()
+    private void OnTriggerEnter(Collider other)
     {
-        _col = GetComponent<CapsuleCollider>();
-    }
+        if (!other.CompareTag("Player")) return;
 
-    void OnTriggerEnter(Collider other)
-    { 
-        if(!other.GetComponent<Health>())
+        Health health = other.GetComponent<Health>();
+        if (health != null)
         {
-            return;
-        }
-       
-        Health health = player.GetComponent<Health>();
-      
-       if(health != null)
-        {
-            health.Heal(healAmount);
-            Debug.Log("Picked up:" + other.gameObject.name);
+            health.Receive(this);
             Destroy(gameObject);
         }
+    }
+
+    public void ApplyTo(Health target)
+    {
+        target.Heal(healAmount);
     }
 }

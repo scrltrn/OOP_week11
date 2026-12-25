@@ -7,7 +7,6 @@ public class Health : MonoBehaviour
    private int _minValue = 0;
     
     public event Action OnDeath;
-    public event Action OnDamaged;
 
     public int CurrentHealth
     {
@@ -46,6 +45,12 @@ public class Health : MonoBehaviour
             Dead();
         }
     }
+
+    public void Receive(IHealthEffects effect)
+    {
+        effect.ApplyTo(this);
+    }
+
 
     public void Heal(int healAmount)
     {

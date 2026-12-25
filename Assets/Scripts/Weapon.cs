@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Weapon
@@ -13,6 +14,7 @@ public class Weapon
     public int Attack
     {
         get {return _attackDamage;}
+        private set{_attackDamage = Mathf.Max(0, value);}
     }
 
     public Weapon(string name, int damage)
